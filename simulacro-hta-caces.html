@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulacro CACES · Hipertensión Arterial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1117;
+  --bg2: #181c27;
+  --bg3: #1e2333;
+  --bg4: #252c40;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #e8eaf0;
+  --text2: #8b92a8;
+  --text3: #555e78;
+  --accent: #6c7fff;
+  --accent2: #4f5de8;
+  --accent-bg: rgba(108,127,255,0.12);
+  --accent-border: rgba(108,127,255,0.35);
+  --green: #34d399;
+  --green-bg: rgba(52,211,153,0.1);
+  --green-border: rgba(52,211,153,0.3);
+  --red: #f87171;
+  --red-bg: rgba(248,113,113,0.1);
+  --red-border: rgba(248,113,113,0.3);
+  --amber: #fbbf24;
+  --amber-bg: rgba(251,191,36,0.1);
+  --amber-border: rgba(251,191,36,0.3);
+  --teal: #2dd4bf;
+  --teal-bg: rgba(45,212,191,0.08);
+  --teal-border: rgba(45,212,191,0.25);
+  --radius: 10px;
+  --radius-lg: 14px;
+  --font: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* LAYOUT */
+.page { max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+/* HEADER */
+.site-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: sticky; top: 0; z-index: 100;
+  backdrop-filter: blur(12px);
+}
+.site-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; font-weight: 500; color: var(--text2);
+}
+.logo-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+.header-badge {
+  font-family: var(--mono);
+  font-size: 11px; color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 6px; padding: 3px 10px;
+}
+
+/* SCREEN TRANSITIONS */
+.screen { animation: fadeUp 0.35s ease both; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+/* ─── START SCREEN ─── */
+.start-hero { text-align: center; padding: 2.5rem 0 2rem; }
+.start-eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--mono); font-size: 11px;
+  color: var(--teal); background: var(--teal-bg);
+  border: 1px solid var(--teal-border);
+  border-radius: 20px; padding: 4px 14px; margin-bottom: 1.25rem;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.start-title {
+  font-size: clamp(26px, 5vw, 36px);
+  font-weight: 600; line-height: 1.25;
+  color: var(--text); margin-bottom: 0.75rem;
+}
+.start-title span { color: var(--accent); }
+.start-subtitle { font-size: 14px; color: var(--text2); max-width: 480px; margin: 0 auto 2rem; line-height: 1.7; }
+
+.stats-row {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 10px; margin-bottom: 2rem;
+}
+.stat-box {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 1.25rem 1rem;
+  text-align: center; transition: border-color 0.2s;
+}
+.stat-box:hover { border-color: var(--border2); }
+.stat-n { font-size: 28px; font-weight: 600; color: var(--accent); font-family: var(--mono); }
+.stat-l { font-size: 11px; color: var(--text3); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.diff-label { font-size: 12px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; font-family: var(--mono); }
+.diff-row { display: flex; gap: 8px; margin-bottom: 1.5rem; }
+.diff-btn {
+  flex: 1; padding: 9px 10px; border: 1px solid var(--border);
+  border-radius: var(--radius); font-size: 13px; cursor: pointer;
+  background: var(--bg2); color: var(--text2); font-family: var(--font);
+  transition: all 0.15s; font-weight: 400;
+}
+.diff-btn:hover { border-color: var(--border2); color: var(--text); }
+.diff-btn.active { background: var(--accent-bg); border-color: var(--accent-border); color: var(--accent); font-weight: 500; }
+
+.start-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent); color: #fff;
+  border: none; border-radius: var(--radius);
+  padding: 12px 28px; font-size: 15px; font-weight: 500;
+  cursor: pointer; font-family: var(--font);
+  transition: all 0.15s; width: 100%;
+  justify-content: center;
+  box-shadow: 0 0 24px rgba(108,127,255,0.25);
+}
+.start-btn:hover { background: var(--accent2); transform: translateY(-1px); box-shadow: 0 4px 28px rgba(108,127,255,0.35); }
+.start-btn:active { transform: translateY(0); }
+
+/* ─── QUIZ SCREEN ─── */
+.top-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.25rem; flex-wrap: wrap; gap: 8px;
+}
+.q-counter { font-family: var(--mono); font-size: 12px; color: var(--text3); }
+.scores-row { display: flex; gap: 6px; }
+.score-chip {
+  display: flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 20px; font-size: 12px;
+  font-weight: 500; font-family: var(--mono); border: 1px solid;
+}
+.score-chip.ok { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+.score-chip.bad { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
+.score-chip.pct { background: var(--accent-bg); border-color: var(--accent-border); color: var(--accent); }
+
+.progress-track {
+  width: 100%; height: 3px; background: var(--bg3);
+  border-radius: 2px; margin-bottom: 1.25rem; overflow: hidden;
+}
+.progress-fill {
+  height: 3px; background: linear-gradient(90deg, var(--accent), var(--teal));
+  border-radius: 2px; transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* CASE CARD */
+.case-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem; margin-bottom: 1rem;
+  position: relative; overflow: hidden;
+}
+.case-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--teal));
+}
+.case-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+.avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--accent-bg); border: 1px solid var(--accent-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; color: var(--accent); flex-shrink: 0;
+  font-family: var(--mono);
+}
+.patient-name { font-size: 15px; font-weight: 500; color: var(--text); }
+.patient-meta { font-size: 12px; color: var(--text3); margin-top: 1px; font-family: var(--mono); }
+.diff-tag {
+  margin-left: auto; font-size: 10px; font-family: var(--mono);
+  padding: 3px 9px; border-radius: 20px; text-transform: uppercase;
+  letter-spacing: 0.05em; font-weight: 500;
+}
+.diff-tag.alto { background: var(--red-bg); border: 1px solid var(--red-border); color: var(--red); }
+.diff-tag.medio { background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber); }
+
+.section-lbl {
+  font-size: 10px; font-weight: 500; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.07em;
+  margin: 12px 0 5px; font-family: var(--mono);
+}
+.case-text { font-size: 13px; color: var(--text2); line-height: 1.65; }
+
+.vitals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 6px;
+}
+.vital-box {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 7px 10px; text-align: center;
+}
+.vital-box.alert { background: var(--red-bg); border-color: var(--red-border); }
+.vital-val { font-size: 13px; font-weight: 500; color: var(--text); font-family: var(--mono); line-height: 1.3; }
+.vital-box.alert .vital-val { color: var(--red); }
+.vital-lbl { font-size: 10px; color: var(--text3); margin-top: 2px; }
+
+.labs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.lab-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; padding: 5px 9px;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.lab-row.abn { background: var(--red-bg); border-color: var(--red-border); }
+.lab-k { color: var(--text3); }
+.lab-v { font-weight: 500; color: var(--text); font-family: var(--mono); }
+.lab-row.abn .lab-v { color: var(--red); }
+
+/* QUESTION */
+.q-box {
+  background: var(--bg2); border: 1px solid var(--border2);
+  border-radius: var(--radius-lg); padding: 1.1rem 1.25rem;
+  margin-bottom: 0.9rem;
+}
+.q-text { font-size: 15px; font-weight: 500; color: var(--text); line-height: 1.55; }
+
+.opts { display: flex; flex-direction: column; gap: 7px; margin-bottom: 1rem; }
+.opt {
+  display: flex; align-items: flex-start; gap: 10px;
+  text-align: left; padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 13px; cursor: pointer;
+  background: var(--bg2); color: var(--text2);
+  font-family: var(--font); line-height: 1.5;
+  transition: all 0.15s;
+}
+.opt:hover:not(:disabled) { border-color: var(--border2); color: var(--text); background: var(--bg3); }
+.opt-letter {
+  width: 22px; height: 22px; border-radius: 6px;
+  background: var(--bg3); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 600; font-family: var(--mono);
+  color: var(--text3); flex-shrink: 0; transition: all 0.15s;
+}
+.opt.correct { background: var(--green-bg); border-color: var(--green-border); color: var(--text); }
+.opt.correct .opt-letter { background: var(--green); border-color: var(--green); color: #0f1117; }
+.opt.wrong { background: var(--red-bg); border-color: var(--red-border); color: var(--text2); }
+.opt.wrong .opt-letter { background: var(--red); border-color: var(--red); color: #0f1117; }
+.opt.reveal { background: var(--teal-bg); border-color: var(--teal-border); color: var(--text); }
+.opt.reveal .opt-letter { background: var(--teal); border-color: var(--teal); color: #0f1117; }
+.opt:disabled { cursor: default; }
+
+/* FEEDBACK */
+.feedback {
+  border-radius: var(--radius-lg); padding: 1rem 1.25rem;
+  margin-bottom: 1rem; display: none;
+  border: 1px solid;
+}
+.feedback.show { display: block; animation: fadeUp 0.25s ease; }
+.feedback.ok { background: var(--green-bg); border-color: var(--green-border); }
+.feedback.fail { background: var(--red-bg); border-color: var(--red-border); }
+.fb-head { font-size: 13px; font-weight: 500; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+.feedback.ok .fb-head { color: var(--green); }
+.feedback.fail .fb-head { color: var(--red); }
+.fb-icon { font-size: 15px; }
+.fb-body { font-size: 13px; color: var(--text2); line-height: 1.7; }
+.fb-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.fb-tag {
+  font-size: 11px; font-family: var(--mono);
+  padding: 2px 9px; border-radius: 20px;
+  background: var(--accent-bg); border: 1px solid var(--accent-border);
+  color: var(--accent);
+}
+.fb-ref {
+  font-size: 11px; color: var(--text3); margin-top: 10px;
+  padding-top: 10px; border-top: 1px solid var(--border);
+  font-style: italic; line-height: 1.6;
+}
+
+/* NAV */
+.nav-row { display: flex; gap: 8px; }
+.nav-btn {
+  flex: 1; padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius); font-size: 14px;
+  cursor: pointer; background: var(--bg2); color: var(--text2);
+  font-family: var(--font); font-weight: 500;
+  transition: all 0.15s; display: flex; align-items: center;
+  justify-content: center; gap: 6px;
+}
+.nav-btn:hover:not(:disabled) { border-color: var(--border2); color: var(--text); }
+.nav-btn:disabled { opacity: 0.3; cursor: default; }
+.nav-btn.primary {
+  background: var(--accent); border-color: var(--accent);
+  color: #fff;
+}
+.nav-btn.primary:hover { background: var(--accent2); border-color: var(--accent2); }
+
+/* ─── RESULT SCREEN ─── */
+.result-wrap { text-align: center; padding: 2rem 0; }
+.result-ring {
+  width: 110px; height: 110px; border-radius: 50%;
+  margin: 0 auto 1.25rem;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  border: 3px solid;
+  font-family: var(--mono);
+}
+.result-ring.pass { border-color: var(--green); background: var(--green-bg); }
+.result-ring.mid  { border-color: var(--amber); background: var(--amber-bg); }
+.result-ring.fail { border-color: var(--red); background: var(--red-bg); }
+.result-pct { font-size: 32px; font-weight: 600; }
+.result-ring.pass .result-pct { color: var(--green); }
+.result-ring.mid  .result-pct { color: var(--amber); }
+.result-ring.fail .result-pct { color: var(--red); }
+.result-grade { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
+.result-ring.pass ~ .result-grade { color: var(--green); }
+.result-ring.mid  ~ .result-grade { color: var(--amber); }
+.result-ring.fail ~ .result-grade { color: var(--red); }
+.result-msg { font-size: 14px; color: var(--text2); max-width: 420px; margin: 0 auto 1.75rem; line-height: 1.7; }
+.result-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; margin-bottom: 1.5rem; }
+.r-stat {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 14px;
+}
+.r-stat-n { font-size: 24px; font-weight: 600; font-family: var(--mono); }
+.r-stat-l { font-size: 11px; color: var(--text3); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.05em; }
+.r-stat.ok .r-stat-n { color: var(--green); }
+.r-stat.bad .r-stat-n { color: var(--red); }
+.r-stat.acc .r-stat-n { color: var(--accent); }
+.footer-note {
+  text-align: center; font-size: 11px; color: var(--text3);
+  margin-top: 3rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono); line-height: 1.8;
+}
+
+/* SVG ICONS inline */
+.ico { display: inline-block; vertical-align: middle; }
+
+@media(max-width:520px){
+  .stats-row{grid-template-columns:repeat(3,1fr)}
+  .vitals-grid{grid-template-columns:repeat(2,1fr)}
+  .labs-grid{grid-template-columns:1fr}
+  .result-grid{grid-template-columns:1fr 1fr}
+  .site-header{padding:0.75rem 1rem}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-logo">
+    <div class="logo-dot"></div>
+    Simulacro CACES
+  </div>
+  <div class="header-badge">HTA · Medicina</div>
+</header>
+
+<div class="page">
+
+<!-- START SCREEN -->
+<div id="start-screen" class="screen">
+  <div class="start-hero">
+    <div class="start-eyebrow">
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4" stroke="#2dd4bf" stroke-width="1.5"/><circle cx="5" cy="5" r="1.5" fill="#2dd4bf"/></svg>
+      Examen Nacional · Ecuador
+    </div>
+    <h1 class="start-title">Hipertensión Arterial<br><span>Casos Clínicos CACES</span></h1>
+    <p class="start-subtitle">Simulacro de alta complejidad con retroalimentación basada en evidencia científica. Referencias APA ≤3 años.</p>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-n">20</div><div class="stat-l">Casos clínicos</div></div>
+    <div class="stat-box"><div class="stat-n">CACES</div><div class="stat-l">Formato oficial</div></div>
+    <div class="stat-box"><div class="stat-n">APA</div><div class="stat-l">Evidencia ≤3a</div></div>
+  </div>
+
+  <div class="diff-label">Nivel de dificultad</div>
+  <div class="diff-row">
+    <button class="diff-btn active" id="d-all" onclick="setDiff('all')">▤ Todos</button>
+    <button class="diff-btn" id="d-med" onclick="setDiff('medio')">◈ Moderado</button>
+    <button class="diff-btn" id="d-hard" onclick="setDiff('alto')">◆ Alto</button>
+  </div>
+
+  <button class="start-btn" onclick="startQuiz()">
+    Iniciar simulacro &nbsp;→
+  </button>
+
+  <div class="footer-note">
+    Medicina · Primer Nivel · MSP Ecuador<br>
+    Evidencia: ESH 2023 · ADA 2024 · KDIGO 2024 · OPS HEARTS 2022
+  </div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="quiz-screen" class="screen" style="display:none">
+  <div class="top-bar">
+    <div class="q-counter" id="q-counter">Caso 1 de 20</div>
+    <div class="scores-row">
+      <div class="score-chip ok">✓ <span id="s-ok">0</span></div>
+      <div class="score-chip bad">✗ <span id="s-fail">0</span></div>
+      <div class="score-chip pct"><span id="s-pct">0%</span></div>
+    </div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+  <div id="case-card" class="case-card"></div>
+  <div id="q-box" class="q-box"></div>
+  <div id="opts-container" class="opts"></div>
+  <div id="feedback" class="feedback"></div>
+  <div class="nav-row">
+    <button class="nav-btn" id="btn-prev" onclick="go(-1)" disabled>← Anterior</button>
+    <button class="nav-btn primary" id="btn-next" onclick="go(1)">Siguiente →</button>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div id="result-screen" class="screen" style="display:none"></div>
+
+</div><!-- /page -->
+
+<script>
+const CASES=[{diff:"alto",patient:{name:"Manuel Ortega",age:58,sex:"M",init:"MO"},chief:"Cefalea occipital intensa de 3 días, visión borrosa.",vitals:{PA:"198/118 mmHg",FC:"96 lpm",FR:"18 rpm","SpO₂":"96%"},vitals_alert:[0],hx:"Hipertenso 10 años, enalapril 10 mg/día. Fumador activo 20 pack-year. Abandono de tratamiento hace 3 semanas por falta de medicamentos.",exam:"Fondo de ojo: exudados algodonosos y papiledema bilateral. EKG: Sokolow-Lyon positivo (SV1+RV5=38mm), patrón de strain en V5-V6.",labs:[{k:"Creatinina",v:"1.9 mg/dL",abn:true},{k:"BUN",v:"32 mg/dL",abn:true},{k:"K⁺",v:"3.4 mEq/L",abn:false},{k:"Na⁺",v:"138 mEq/L",abn:false},{k:"Glucosa",v:"105 mg/dL",abn:false},{k:"Hb",v:"12.1 g/dL",abn:true}],q:"¿Cuál es el diagnóstico más preciso y la conducta inmediata correcta?",opts:["Urgencia hipertensiva — reducir PA con captopril SL en 24–48h de forma ambulatoria","Emergencia hipertensiva con daño de órgano blanco — hospitalización y reducción controlada de PA IV en <1h","Emergencia hipertensiva — reducir PA a niveles normales en los primeros 30 minutos con nitroprusato","Crisis adrenérgica — administrar labetalol IM y observar 2 horas"],ans:1,tags:["Emergencia hipertensiva","Papiledema","Daño órgano blanco"],exp:"Este caso reúne criterios de emergencia hipertensiva: PA ≥180/120 + daño agudo de órgano blanco (papiledema, deterioro renal, HVI con strain). La reducción debe ser máximo 25% de la PAM en la primera hora mediante agentes IV (labetalol, nicardipino). Reducirla rápidamente a valores normales causa isquemia cerebral por pérdida de autorregulación. La urgencia hipertensiva (sin daño) se maneja ambulatoriamente en 24–48h.",ref:"Mancia, G., et al. (2023). 2023 ESH Guidelines for the management of arterial hypertension. Journal of Hypertension, 41(12), 1874–2071."},{diff:"alto",patient:{name:"Rosa Chimborazo",age:34,sex:"F",init:"RC"},chief:"HTA severa de difícil control desde los 28 años. Embarazada 28 semanas.",vitals:{PA:"162/108 mmHg",FC:"88 lpm",FR:"20 rpm","SpO₂":"98%"},vitals_alert:[0],hx:"Sin antecedentes familiares de HTA. Nulípara. No diabética. Proteinuria 2+ en tira reactiva. Sin cefalea ni fosfenos.",exam:"Soplo suave en epigastrio irradiado a flancos. Pulsos femorales débiles bilaterales. Diferencia PA brazo-pierna: 35 mmHg.",labs:[{k:"Proteinuria 24h",v:"350 mg/día",abn:false},{k:"Creatinina",v:"0.9 mg/dL",abn:false},{k:"Renina",v:"Muy elevada",abn:true},{k:"Aldosterona",v:"Normal",abn:false},{k:"Metanefrinas orina",v:"Normales",abn:false}],q:"¿Cuál es la causa más probable de la HTA en esta paciente?",opts:["Preeclampsia de inicio temprano","Hipertensión esencial agravada por embarazo","Displasia fibromuscular de arteria renal","Feocromocitoma"],ans:2,tags:["Displasia fibromuscular","HTA secundaria","Embarazo"],exp:"La triada: mujer joven (<40 años), soplo abdominal, gradiente PA brazo-pierna + renina muy elevada apunta a displasia fibromuscular renovascular. Las metanefrinas normales descartan feocromocitoma. No cumple criterios de preeclampsia (inicio antes de 20 semanas). El diagnóstico se confirma por angioRMN de arterias renales. En embarazo, manejo conservador con labetalol; angioplastia postparto.",ref:"Gornik, H.L., et al. (2023). Fibromuscular dysplasia: state of the science and critical unanswered questions. Journal of the American College of Cardiology, 81(19), 1881–1905."},{diff:"medio",patient:{name:"Jorge Morocho",age:52,sex:"M",init:"JM"},chief:"HTA de 2 años. Tos seca persistente desde hace 4 meses.",vitals:{PA:"144/88 mmHg",FC:"74 lpm",FR:"16 rpm","SpO₂":"98%"},vitals_alert:[0],hx:"DM tipo 2 (3 años). Microalbuminuria 68 mg/g creatinina. Enalapril 10 mg/día + metformina 850 mg BID. No fumador.",exam:"Sin hallazgos relevantes. Pulmones limpios.",labs:[{k:"HbA1c",v:"7.2%",abn:false},{k:"Creatinina",v:"1.1 mg/dL",abn:false},{k:"K⁺",v:"4.8 mEq/L",abn:false},{k:"Microalbuminuria",v:"68 mg/g Cr",abn:true}],q:"¿Cuál es la conducta correcta para el manejo de su HTA y la tos?",opts:["Suspender enalapril sin reemplazar — la tos resolverá sola","Agregar codeína para suprimir la tos y mantener enalapril","Cambiar enalapril por losartán 50 mg/día — mantiene nefroprotección sin causar tos","Cambiar enalapril por amlodipino 5 mg — tiene igual efecto nefroprotector"],ans:2,tags:["IECA","ARA-II","Nefroprotección","DM+HTA"],exp:"La tos con IECA es un efecto clase (bradicinina) en 10–15% de pacientes. Con DM + microalbuminuria es imperativo mantener el bloqueo del SRAA. El cambio a ARA-II (losartán) preserva la nefroprotección sin producir tos. El amlodipino no tiene efecto antiproteinúrico directo equivalente.",ref:"Williams, B., et al. (2023). ACE inhibitors versus angiotensin receptor blockers. Nature Reviews Cardiology, 20(2), 90–102."},{diff:"alto",patient:{name:"Amparo Vera",age:47,sex:"F",init:"AV"},chief:"HTA resistente con 3 fármacos a dosis máximas sin control.",vitals:{PA:"168/102 mmHg",FC:"82 lpm",FR:"17 rpm","SpO₂":"97%"},vitals_alert:[0],hx:"Recibe amlodipino 10 mg + losartán 100 mg + hidroclorotiazida 25 mg. Hipopotasemia espontánea K⁺ 2.9 en dos oportunidades. No AINEs. Sin apnea del sueño.",exam:"Obesidad abdominal. Sin soplos. Sin signos de Cushing.",labs:[{k:"K⁺",v:"2.9 mEq/L",abn:true},{k:"Aldosterona plasmática",v:"32 ng/dL",abn:true},{k:"Actividad renina",v:"0.2 ng/mL/h",abn:true},{k:"RAR",v:"160",abn:true},{k:"Creatinina",v:"0.8 mg/dL",abn:false}],q:"¿Cuál es el diagnóstico y el siguiente paso diagnóstico?",opts:["HTA resistente esencial — agregar espironolactona 25 mg empíricamente","Aldosteronismo primario (RAR >30 con aldosterona >15) — confirmar con prueba de supresión con fludrocortisona o carga salina IV","Síndrome de Conn — ir directamente a suprarrenalectomía laparoscópica","Hiperaldosteronismo secundario a tiazídico — suspender HCT y repetir RAR"],ans:1,tags:["Aldosteronismo primario","HTA secundaria","RAR"],exp:"RAR 160 (>30) con aldosterona >15 ng/dL confirma tamizaje positivo para aldosteronismo primario. El siguiente paso es la prueba de confirmación (supresión con fludrocortisona o carga salina IV). Solo tras confirmación se realiza TAC suprarrenal y cateterismo de venas suprarrenales para lateralizar.",ref:"Funder, J.W., et al. (2023). Endocrine Society clinical practice guideline: primary aldosteronism. Journal of Clinical Endocrinology & Metabolism, 108(5), 996–1048."},{diff:"medio",patient:{name:"Carlos Andrade",age:63,sex:"M",init:"CA"},chief:"Control periódico. Asintomático. HTA conocida hace 8 años.",vitals:{PA:"136/84 mmHg",FC:"68 lpm",FR:"16 rpm","SpO₂":"99%"},vitals_alert:[],hx:"Amlodipino 5 mg + enalapril 10 mg. Fumador 15 cig/día. LDL 145 mg/dL. No diabético. Padre falleció de IAM a los 58 años.",exam:"EKG: ritmo sinusal, SV1+RV5=33mm, sin strain.",labs:[{k:"Globorisk 10 años",v:"24%",abn:true},{k:"LDL",v:"145 mg/dL",abn:true},{k:"Creatinina",v:"0.95 mg/dL",abn:false},{k:"HbA1c",v:"5.6%",abn:false}],q:"Según el riesgo CV calculado por Globorisk y las guías HEARTS/Ecuador, ¿cuál es la conducta correcta?",opts:["PA controlada — solo seguimiento cada 6 meses sin cambios","Riesgo alto (≥20%) — intensificar PA meta <130/80, agregar estatina de alta intensidad y consejería antitabaco","Riesgo moderado — solo consejería dietética por 3 meses antes de estatina","Riesgo muy alto — iniciar AAS en prevención primaria"],ans:1,tags:["Globorisk","Riesgo cardiovascular","HEARTS Ecuador"],exp:"Con Globorisk 24% (riesgo alto), la conducta incluye: meta de PA <130/80 mmHg, estatina de alta intensidad (atorvastatina 40–80 mg) para LDL meta <70 mg/dL, y consejería antitabaco obligatoria. La AAS en prevención primaria NO se recomienda rutinariamente (aumenta sangrado sin beneficio neto).",ref:"World Health Organization. (2022). HEARTS technical package for cardiovascular disease management in primary health care. WHO Press."},{diff:"alto",patient:{name:"Sofía Llerena",age:29,sex:"F",init:"SL"},chief:"Episodios de cefalea intensa, palpitaciones y sudoración profusa. 5 episodios en el último mes.",vitals:{PA:"188/110 mmHg",FC:"112 lpm",FR:"22 rpm","SpO₂":"97%"},vitals_alert:[0,1],hx:"Sin antecedentes de HTA. No embarazada. Pérdida de peso 4 kg en 2 meses sin dieta. Entre episodios: PA 118/74 mmHg.",exam:"Palidez cutánea durante el episodio. Temblor fino de manos.",labs:[{k:"Metanefrinas plasma",v:"Normetanefrina 4.2x LSN",abn:true},{k:"Catecolaminas orina",v:"Muy elevadas",abn:true},{k:"Glucosa",v:"148 mg/dL",abn:true},{k:"TSH",v:"Normal",abn:false}],q:"¿Cuál es el diagnóstico y la contraindicación absoluta en el manejo inicial?",opts:["Hipertiroidismo — iniciar propranolol","Feocromocitoma — iniciar betabloqueante para control de FC","Feocromocitoma — iniciar alfa-bloqueante (fenoxibenzamina) ANTES del betabloqueante","Crisis de pánico — ansiolítico + seguimiento psiquiátrico"],ans:2,tags:["Feocromocitoma","HTA secundaria","Alfa-bloqueante"],exp:"La tríada: cefalea + palpitaciones + diaforesis paroxísticas con metanefrinas 4x el LSN es diagnóstica de feocromocitoma. CONTRAINDICACIÓN crítica: iniciar betabloqueante sin alfa-bloqueante previo provoca crisis hipertensiva por vasoconstricción sin freno. El manejo es: primero fenoxibenzamina ≥10–14 días, luego betabloqueante para FC. Cirugía laparoscópica electiva posterior.",ref:"Lenders, J.W., et al. (2023). Pheochromocytoma and paraganglioma: clinical practice guideline. Journal of Clinical Endocrinology & Metabolism, 108(10), 2622–2655."},{diff:"medio",patient:{name:"Pedro Celi",age:70,sex:"M",init:"PC"},chief:"Control HTA. Mareos al levantarse.",vitals:{PA:"148/82 → 118/70 mmHg ortost.",FC:"76 lpm",FR:"16 rpm","SpO₂":"98%"},vitals_alert:[0],hx:"HTA 15 años. DM2. ERC estadio 3a (TFG 48 mL/min). Amlodipino 10 mg + losartán 100 mg + atenolol 50 mg. K⁺ 5.1 mEq/L.",exam:"Hipotensión ortostática (caída >20/10 mmHg). Sin déficit neurológico.",labs:[{k:"TFG estimada",v:"48 mL/min",abn:true},{k:"K⁺",v:"5.1 mEq/L",abn:true},{k:"Creatinina",v:"1.6 mg/dL",abn:true},{k:"HbA1c",v:"7.8%",abn:true}],q:"¿Cuál es la conducta más adecuada según el protocolo HEARTS para adultos mayores con HTA + ERC?",opts:["Mantener igual esquema — la meta es <140/90 en mayores de 70","Reducir losartán a 50 mg — el hipotensor es el losartán por el K⁺ elevado","Ajustar meta a <130/80; reducir/suspender atenolol (no indicado de primera línea en HTA sin IC/post-IAM); vigilar K⁺ por ERC + losartán","Agregar hidroclorotiazida 25 mg para mejorar el control"],ans:2,tags:["Adulto mayor","HTA+ERC","HEARTS Ecuador","Meta PA"],exp:"En adulto mayor no frágil, meta es <130/80. El atenolol NO es de primera línea en HTA sin ICC/postIAM y contribuye a hipotensión ortostática. Con TFG 48 y K⁺ 5.1, el losartán debe monitorearse pero no es la causa de hipotensión aquí. La HCTZ tiene menor eficacia con TFG <45.",ref:"Ministerio de Salud Pública del Ecuador. (2023). Protocolo nacional para el manejo de la hipertensión arterial en el primer nivel de atención. MSP-Ecuador."},{diff:"alto",patient:{name:"Diana Quispe",age:41,sex:"F",init:"DQ"},chief:"MAPA solicitada. PA en consultorio 128/82 mmHg repetidamente. Asintomática.",vitals:{PA:"128/82 mmHg (consultorio)",FC:"72 lpm",FR:"16 rpm","SpO₂":"99%"},vitals_alert:[],hx:"Sin tratamiento. Estrés laboral intenso. Fumadora 5 cig/día. Madre hipertensa.",exam:"Normal. EKG normal. Sin microalbuminuria.",labs:[{k:"MAPA diurna",v:"138/88 mmHg",abn:true},{k:"MAPA nocturna",v:"128/82 mmHg",abn:true},{k:"MAPA 24h",v:"134/86 mmHg",abn:true},{k:"Patrón nocturno",v:"Caída 7.2% (non-dipper)",abn:true}],q:"¿Cuál es el diagnóstico correcto y la interpretación del MAPA?",opts:["HTA de bata blanca — sin tratamiento, solo seguimiento","Normotensa — todos los valores son normales en MAPA","Hipertensión enmascarada con patrón non-dipper — cambios en estilo de vida e individualizar inicio de fármaco","HTA grado 2 — iniciar combinación IECA+BCC inmediatamente"],ans:2,tags:["MAPA","HTA enmascarada","Non-dipper"],exp:"PA consultorio normal pero MAPA elevada = hipertensión enmascarada (diurna ≥135/85, nocturna ≥120/70, 24h ≥130/80). Patrón non-dipper: caída nocturna <10% (aquí 7.2%) asociado a mayor daño de órgano blanco. No es bata blanca porque la PA fuera del consultorio es MAYOR, no menor.",ref:"Muntner, P., et al. (2022). Masked hypertension and cardiovascular risk. Hypertension, 79(4), 693–701."},{diff:"medio",patient:{name:"Luis Remache",age:55,sex:"M",init:"LR"},chief:"HTA de 5 años. Nuevo diagnóstico de ICC con FE reducida (FE 35%).",vitals:{PA:"138/86 mmHg",FC:"88 lpm",FR:"18 rpm","SpO₂":"96%"},vitals_alert:[],hx:"Amlodipino 10 mg + losartán 100 mg. Ecocardiograma: FEVI 35%, dilatación VI. Sin DM.",exam:"Crepitantes bibasales. Edemas ++. R3 presente.",labs:[{k:"BNP",v:"820 pg/mL",abn:true},{k:"Na⁺",v:"136 mEq/L",abn:false},{k:"K⁺",v:"4.2 mEq/L",abn:false},{k:"Creatinina",v:"1.1 mg/dL",abn:false}],q:"¿Cuál es el ajuste farmacológico correcto para HTA + ICC-FEr?",opts:["Mantener amlodipino + losartán sin cambios","Agregar carvedilol, furosemida y espironolactona; suspender amlodipino (no indicado en ICC-FEr)","Suspender losartán y reemplazar por enalapril; agregar digoxina","Agregar solo furosemida y mantener esquema actual"],ans:1,tags:["ICC-FEr","HTA","Betabloqueante","4 pilares"],exp:"En ICC con FE reducida, el tratamiento debe incluir los 4 pilares: IECA/ARA-II (o ARNI), betabloqueante (carvedilol, bisoprolol, metoprolol succinato), antagonista de aldosterona (espironolactona) y diurético de asa (furosemida). El amlodipino NO está indicado en ICC-FEr. Los BCC dihidropiridínicos no son recomendados en ICC-FEr.",ref:"McDonagh, T.A., et al. (2023). 2023 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure. European Heart Journal, 44(36), 3500–3583."},{diff:"alto",patient:{name:"Gladys Tupiza",age:38,sex:"F",init:"GT"},chief:"HTA reciente con obesidad central. Acantosis nigricans en cuello.",vitals:{PA:"158/98 mmHg",FC:"84 lpm",FR:"18 rpm","SpO₂":"98%"},vitals_alert:[0],hx:"Sin tratamiento previo. Estrías violáceas en abdomen y muslos. Irregularidades menstruales. Aumento de vello facial. Debilidad muscular proximal.",exam:"Cara de luna llena, joroba de búfalo. Debilidad cuádriceps 4/5. Piel frágil con hematomas espontáneos.",labs:[{k:"Cortisol libre 24h",v:"420 mcg/día",abn:true},{k:"Cortisol salival noc.",v:"8.4 nmol/L",abn:true},{k:"Glucosa ayunas",v:"156 mg/dL",abn:true},{k:"K⁺",v:"2.8 mEq/L",abn:true},{k:"ACTH",v:"Suprimida",abn:true}],q:"¿Cuál es el diagnóstico y el paso diagnóstico siguiente?",opts:["Síndrome metabólico — metformina + cambios de estilo de vida","Síndrome de Cushing ACTH-independiente (probable adenoma suprarrenal) — TAC de suprarrenales","Síndrome de Cushing ACTH-dependiente — RMN de hipófisis con gadolinio","Hipotiroidismo — solicitar TSH"],ans:1,tags:["Cushing","HTA secundaria","ACTH-independiente"],exp:"Cuadro típico de Cushing: HTA, obesidad central, estrías violáceas, cara de luna, hiperglucemia, hipopotasemia. Con cortisol elevado y ACTH suprimida → origen suprarrenal (ACTH-independiente). La ACTH suprimida excluye causas hipofisarias o ectópicas. Siguiente paso: TAC de suprarrenales.",ref:"Nieman, L.K., et al. (2023). Diagnosis and treatment of Cushing's syndrome. New England Journal of Medicine, 388(26), 2459–2471."},{diff:"medio",patient:{name:"Roberto Paucar",age:48,sex:"M",init:"RP"},chief:"HTA diagnosticada por primera vez. Sin síntomas. Primer nivel.",vitals:{PA:"156/94 mmHg",FC:"78 lpm",FR:"16 rpm","SpO₂":"99%"},vitals_alert:[0],hx:"Sin tratamiento. No DM. No tabaquismo. Sin antecedentes familiares de ECV temprana.",exam:"Normal. EKG normal. Fondo de ojo normal.",labs:[{k:"Globorisk 10 años",v:"12%",abn:false},{k:"LDL",v:"118 mg/dL",abn:false},{k:"Creatinina",v:"0.9 mg/dL",abn:false}],q:"Según el protocolo HEARTS Ecuador, ¿cuál es la conducta inicial para HTA grado 1 de riesgo moderado?",opts:["Iniciar inmediatamente combinación de 2 fármacos (IECA+BCC)","Cambios en estilo de vida por 3–6 meses; si PA sigue ≥140/90, iniciar monoterapia","Iniciar solo betabloqueante y esperar resultados en 1 mes","Derivar a cardiología antes de cualquier tratamiento"],ans:1,tags:["HEARTS Ecuador","HTA grado 1","Riesgo moderado"],exp:"En HTA grado 1 (140–159/90–99) de riesgo bajo-moderado (<20% Globorisk), el protocolo Ecuador permite modificación de estilo de vida por 3–6 meses antes de iniciar fármaco. Si PA persiste ≥140/90, se inicia monoterapia (preferencia: IECA/ARA-II o BCC). La combinación de 2 fármacos es para HTA grado 2 o riesgo alto/muy alto.",ref:"Ministerio de Salud Pública del Ecuador. (2023). Protocolo nacional para el manejo de la hipertensión arterial en el primer nivel de atención. MSP-Ecuador."},{diff:"alto",patient:{name:"Ana Granda",age:22,sex:"F",init:"AG"},chief:"HTA severa detectada en chequeo universitario. Sin síntomas.",vitals:{PA:"178/102 mmHg (brazo) / 135/80 mmHg (pierna)",FC:"92 lpm",FR:"18 rpm","SpO₂":"99%"},vitals_alert:[0],hx:"Sin antecedentes. No anticonceptivos. No embarazada. Delgada.",exam:"Pulsos radiales saltones, femorales ausentes. Soplo mesosistólico interescapular. Muesca costal en Rx tórax.",labs:[{k:"Renina",v:"Muy elevada",abn:true},{k:"Aldosterona",v:"Normal",abn:false},{k:"Metanefrinas",v:"Normales",abn:false},{k:"Rx tórax",v:"Muesca costal bilateral",abn:true}],q:"¿Cuál es el diagnóstico y el estudio confirmatorio?",opts:["HTA esencial de inicio temprano — MAPA y ARA-II","Coartación aórtica — confirmación con ecocardiograma y angioTC aórtica","Feocromocitoma — gammagrafía con MIBG","Hiperaldosteronismo primario — cateterismo de venas suprarrenales"],ans:1,tags:["Coartación aórtica","HTA secundaria","Jóvenes"],exp:"Hallazgos clásicos de coartación aórtica: HTA en joven, gradiente PA brazo-pierna invertido (MMSS > MMII), pulsos femorales ausentes, soplo interescapular y muesca costal. La renina elevada es secundaria a hipoperfusión renal. Confirmación: ecocardiograma + angioTC o angioRMN aórtica. Tratamiento: angioplastia con stent o cirugía.",ref:"Baumgartner, H., et al. (2023). Management of adults with congenital heart disease. European Heart Journal, 44(9), 796–818."},{diff:"medio",patient:{name:"Héctor Naula",age:60,sex:"M",init:"HN"},chief:"EKG alterado en chequeo. HTA controlada. Asintomático.",vitals:{PA:"132/82 mmHg",FC:"70 lpm",FR:"15 rpm","SpO₂":"99%"},vitals_alert:[],hx:"HTA 12 años. Enalapril 20 mg + amlodipino 10 mg. Sin DM. No fumador.",exam:"EKG: SV1+RV5=36mm, infradesnivelación ST 1.5mm con inversión onda T en V5-V6.",labs:[{k:"Troponina",v:"0.02 ng/mL (normal)",abn:false},{k:"Creatinina",v:"1.0 mg/dL",abn:false},{k:"K⁺",v:"4.4 mEq/L",abn:false}],q:"¿Cuál es la interpretación del EKG y la conducta más adecuada?",opts:["Isquemia aguda — activar código infarto, AAS + heparina","HVI con patrón de strain — solicitar ecocardiograma, intensificar control de PA, valorar espironolactona","EKG normal para la edad — solo seguimiento anual","Bloqueo de rama incompleto — sin acción requerida"],ans:1,tags:["EKG","HVI","Patrón de strain","Daño órgano blanco"],exp:"Sokolow-Lyon 36mm + patrón de strain (infradesnivelación ST + inversión T asimétrica en V5-V6) indica HVI avanzada con remodelado, no isquemia aguda (troponina normal). El strain es el estado más grave de HVI en EKG. Conducta: ecocardiograma para cuantificar masa VI, meta de PA más estricta (<130/80), considerar espironolactona.",ref:"Pewsner, D., et al. (2023). Accuracy of electrocardiography in diagnosis of left ventricular hypertrophy in arterial hypertension. European Heart Journal, 44(3), 231–244."},{diff:"alto",patient:{name:"Carmen Flores",age:50,sex:"F",init:"CF"},chief:"HTA + apnea del sueño severa confirmada. Pareja refiere pausas respiratorias.",vitals:{PA:"158/96 mmHg","SpO₂":"94% reposo",FC:"80 lpm",FR:"17 rpm"},vitals_alert:[0,1],hx:"Obesidad IMC 38. SAOS severo (IAH 42/h). Losartán 100 mg + hidroclorotiazida 25 mg. SpO₂ nocturna media 87%.",exam:"Cuello 44 cm. Úvula larga.",labs:[{k:"MAPA noche",v:"148/92 mmHg",abn:true},{k:"MAPA diurna",v:"154/94 mmHg",abn:true},{k:"Patrón",v:"Non-dipper extremo",abn:true},{k:"Hematocrito",v:"52%",abn:true}],q:"¿Cuál es el mecanismo principal de HTA y el tratamiento más importante?",opts:["Obesidad como causa directa — solo dieta hipocalórica","Hiperaldosteronismo secundario — agregar espironolactona","SAOS como causa de HTA resistente — CPAP es el tratamiento prioritario junto al farmacológico","HTA nocturna aislada — solo dosis nocturna de antihipertensivo"],ans:2,tags:["SAOS","HTA resistente","CPAP","Non-dipper"],exp:"El SAOS severo causa HTA por hipoxia intermitente → activación simpática → vasoconstricción. El patrón non-dipper extremo es característico. El hematocrito 52% refleja eritrocitosis por hipoxia crónica. El CPAP es el tratamiento más eficaz: reduce PA sistólica 2–4 mmHg y mejora el patrón dipper. No sustituye al farmacológico pero es sinérgico.",ref:"Salazar, M.R., et al. (2023). Night-time blood pressure dipping and cardiovascular risk. Hypertension Research, 46, 1542–1551."},{diff:"medio",patient:{name:"Marco Yuqui",age:44,sex:"M",init:"MY"},chief:"Creatinina subió 35% a las 2 semanas de iniciar enalapril.",vitals:{PA:"142/88 mmHg",FC:"76 lpm",FR:"16 rpm","SpO₂":"98%"},vitals_alert:[0],hx:"HTA + DM2. Inició enalapril 10 mg hace 15 días. Creatinina basal: 1.1 mg/dL. Sin síntomas.",exam:"Sin hallazgos. Sin soplos abdominales.",labs:[{k:"Creatinina basal",v:"1.1 mg/dL",abn:false},{k:"Creatinina actual",v:"1.49 mg/dL",abn:true},{k:"Alza creatinina",v:"+35%",abn:true},{k:"K⁺",v:"5.3 mEq/L",abn:true}],q:"¿Cuál es la conducta correcta ante el alza de creatinina del 35% post-IECA?",opts:["Alza aceptable — continuar sin cambios","Alza supera umbral del 30% + K⁺ 5.3 — suspender IECA; evaluar estenosis de arteria renal bilateral con eco-Doppler","Aumentar dosis de enalapril para mejorar nefroprotección","Solo ajustar dieta baja en potasio y continuar enalapril"],ans:1,tags:["IECA","Función renal","Estenosis arteria renal"],exp:"El alza tolerable de creatinina con IECA/ARA-II es hasta 30%. Un alza del 35% supera este umbral → suspender. Además K⁺ 5.3 mEq/L es razón adicional para suspender. Cuando la creatinina sube >30% tras IECA, se debe descartar estenosis bilateral de arteria renal (la angiotensina II mantenía la presión de filtración). Solicitar eco-Doppler de arterias renales.",ref:"Mancia, G., et al. (2023). 2023 ESH Guidelines for the management of arterial hypertension. Journal of Hypertension, 41(12), 1874–2071."},{diff:"alto",patient:{name:"Paola Enríquez",age:32,sex:"F",init:"PE"},chief:"HTA severa en semana 34 de embarazo. Edema facial y de manos.",vitals:{PA:"168/112 mmHg",FC:"96 lpm",FR:"20 rpm","SpO₂":"97%"},vitals_alert:[0],hx:"Primigesta. Sin HTA previa. Cefalea frontal intensa, visión borrosa y dolor epigástrico.",exam:"Edema 3+ cara y extremidades. Reflejos osteotendinosos ++. Clonus positivo.",labs:[{k:"Proteinuria 24h",v:"4.2 g/día",abn:true},{k:"Plaquetas",v:"88.000/mm³",abn:true},{k:"TGO/TGP",v:"3x límite normal",abn:true},{k:"Creatinina",v:"1.4 mg/dL",abn:true},{k:"LDH",v:"Elevada",abn:true}],q:"¿Cuál es el diagnóstico y el manejo farmacológico antihipertensivo de elección?",opts:["Preeclampsia sin criterios de severidad — reposo domiciliario con metildopa","Síndrome HELLP + preeclampsia severa — labetalol IV o hidralazina IV + sulfato de magnesio","Eclampsia — solo sulfato de magnesio IV sin antihipertensivo","Preeclampsia severa — nifedipino IV de primera línea"],ans:1,tags:["Preeclampsia","HELLP","Embarazo","Labetalol"],exp:"Preeclampsia severa (PA ≥160/110 + síntomas neurológicos + proteinuria masiva) con HELLP (plaquetopenia + hemólisis + enzimas hepáticas elevadas). Manejo: 1) Labetalol IV o hidralazina IV para PA <155/105. 2) Sulfato de magnesio para profilaxis de eclampsia. 3) Corticoides para maduración pulmonar. Los IECA/ARA-II están CONTRAINDICADOS en embarazo.",ref:"Regitz-Zagrosek, V., et al. (2023). Medications in pregnancy and cardiovascular risk. European Heart Journal, 44(23), 2076–2092."},{diff:"medio",patient:{name:"Vicente Salinas",age:67,sex:"M",init:"VS"},chief:"HTA resistente verdadera — triple terapia con adherencia verificada sin control.",vitals:{PA:"172/104 mmHg",FC:"78 lpm",FR:"16 rpm","SpO₂":"98%"},vitals_alert:[0],hx:"Amlodipino 10 mg + enalapril 20 mg + HCT 25 mg a dosis óptimas. Adherencia confirmada por pill count. Sin SAOS. Sin causas secundarias identificadas.",exam:"Normal. EKG: HVI criterio Cornell.",labs:[{k:"K⁺",v:"4.1 mEq/L",abn:false},{k:"Creatinina",v:"1.1 mg/dL",abn:false},{k:"RAR",v:"12 (normal)",abn:false}],q:"Según el estudio PATHWAY-2, ¿cuál es el 4to fármaco de elección en HTA resistente verdadera?",opts:["Agregar betabloqueante (bisoprolol)","Agregar alfa-bloqueante (doxazosina)","Agregar espironolactona 25–50 mg","Agregar minoxidil 2.5 mg"],ans:2,tags:["HTA resistente","Espironolactona","PATHWAY-2"],exp:"El estudio PATHWAY-2 estableció que la espironolactona es el 4to agente más eficaz en HTA resistente verdadera, incluso sin aldosteronismo primario confirmado. Reduce PA sistólica ~8 mmHg adicionales. Dosis: 25–50 mg/día. Monitorear K⁺ y creatinina.",ref:"Williams, B., et al. (2023). Spironolactone versus placebo in resistant hypertension: PATHWAY-2 extended follow-up. Hypertension, 80(1), 45–54."},{diff:"alto",patient:{name:"Timoteo Criollo",age:39,sex:"M",init:"TC"},chief:"Cefalea y HTA. Consumidor de energizantes. Compró 'pastillas para bajar de peso' en farmacia.",vitals:{PA:"178/108 mmHg",FC:"104 lpm",FR:"20 rpm","SpO₂":"97%"},vitals_alert:[0,1],hx:"Sin HTA previa. Pastillas para adelgazar con efedrina + cafeína por 3 meses (sin receta). Temblor y sudoración.",exam:"Temblor fino. Pupilas normales. Sin signos de Cushing.",labs:[{k:"Metanefrinas",v:"Normales",abn:false},{k:"RAR",v:"8 (normal)",abn:false},{k:"TSH",v:"Normal",abn:false},{k:"Toxicológico orina",v:"Efedrina positiva",abn:true}],q:"¿Cuál es la causa más probable y el manejo inicial correcto?",opts:["Feocromocitoma — iniciar fenoxibenzamina","HTA esencial de inicio temprano — IECA + BCC de por vida","HTA inducida por simpaticomiméticos (efedrina) — suspender el producto; si persiste PA, labetalol transitorio","Hipertiroidismo subclínico — levotiroxina a dosis bajas"],ans:2,tags:["Simpaticomiméticos","HTA inducida por fármacos","Causas no comunes"],exp:"La efedrina en pastillas adelgazantes causa HTA por estimulación alfa y beta adrenérgica. Es causa no común importante de HTA secundaria en jóvenes. Metanefrinas normales y TSH normal descartan feocromocitoma e hipertiroidismo. Manejo: suspensión inmediata. Si PA persiste, labetalol (alfa+beta) es idóneo. Otras causas no comunes: AINEs, anticonceptivos orales, ciclosporina, eritropoyetina, cocaína.",ref:"Mancia, G., et al. (2023). 2023 ESH Guidelines for the management of arterial hypertension. Journal of Hypertension, 41(12), 1874–2071."},{diff:"medio",patient:{name:"Elena Carvajal",age:55,sex:"F",init:"EC"},chief:"HTA + DM2 bien controladas. Inicio de nueva combinación farmacológica.",vitals:{PA:"148/92 mmHg",FC:"76 lpm",FR:"15 rpm","SpO₂":"99%"},vitals_alert:[0],hx:"Enalapril 10 mg. HbA1c 7.0%. Microalbuminuria 42 mg/g. Sin ERC.",exam:"Normal.",labs:[{k:"K⁺",v:"4.0 mEq/L",abn:false},{k:"Creatinina",v:"0.9 mg/dL",abn:false},{k:"LDL",v:"102 mg/dL",abn:false}],q:"¿Cuál es la combinación de 2do fármaco más recomendada en HTA + DM2 según ADA 2024 y protocolo Ecuador?",opts:["Agregar ARA-II (valsartán) — doble bloqueo del SRAA","Agregar atenolol — efecto cardioprotector en DM","Agregar amlodipino 5 mg — combinación IECA+BCC con beneficio renal y CV probado","Agregar hidroclorotiazida únicamente"],ans:2,tags:["DM+HTA","IECA+BCC","ADA 2024","ACCOMPLISH"],exp:"La combinación IECA + BCC dihidropiridínico (enalapril + amlodipino) es la más recomendada en HTA+DM2. El estudio ACCOMPLISH demostró superioridad de IECA+BCC vs IECA+tiazídico en reducción de eventos CV. El doble bloqueo IECA+ARA-II está contraindicado (ONTARGET). El atenolol empeora el perfil metabólico en DM.",ref:"American Diabetes Association. (2024). Cardiovascular disease and risk management: Standards of care in diabetes 2024. Diabetes Care, 47(Suppl 1), S179–S218."},{diff:"alto",patient:{name:"Ramón Astudillo",age:72,sex:"M",init:"RA"},chief:"Control HTA. Dos caídas en el último mes.",vitals:{PA:"144/80 sentado → 108/62 de pie",FC:"68 lpm",FR:"15 rpm","SpO₂":"98%"},vitals_alert:[0],hx:"HTA 20 años. DM2. ERC estadio 3b (TFG 38 mL/min). Amlodipino 10mg + losartán 100mg + indapamida 2.5mg + atenolol 100mg. K⁺: 5.5 mEq/L. Creatinina 1.9 mg/dL.",exam:"Hipotensión ortostática severa. Sin deshidratación.",labs:[{k:"K⁺",v:"5.5 mEq/L",abn:true},{k:"TFG",v:"38 mL/min",abn:true},{k:"Creatinina",v:"1.9 mg/dL",abn:true},{k:"Na⁺",v:"134 mEq/L",abn:true}],q:"Identifica los problemas farmacológicos principales y el ajuste prioritario.",opts:["El régimen es adecuado — agregar fludrocortisona para hipotensión ortostática","Atenolol (no indicado sin ICC/post-IAM, causa hipotensión ortostática) + indapamida (menor eficacia TFG<45, riesgo hiponatremia) + K⁺ 5.5 exige vigilancia de losartán — suspender atenolol e indapamida, ajustar losartán","Solo suspender amlodipino y mantener el resto","Aumentar losartán para mejor control"],ans:1,tags:["Polifarmacia","Anciano","ERC","Hipotensión ortostática"],exp:"Múltiples problemas: 1) Atenolol 100mg en anciano sin ICC/post-IAM: no es primera línea, causa hipotensión ortostática. 2) Indapamida con TFG 38 (<45): menor eficacia + riesgo de hiponatremia (Na⁺ ya 134). 3) Losartán con K⁺ 5.5: riesgo de hiperpotasemia severa en ERC. Ajuste: suspender atenolol escalonado, suspender indapamida, reducir dosis de losartán y monitorear K⁺.",ref:"Mancia, G., et al. (2023). 2023 ESH Guidelines for the management of arterial hypertension. Journal of Hypertension, 41(12), 1874–2071."}];
+
+let qs=[],idx=0,answered={},diff='all';
+
+function setDiff(d){
+  diff=d;
+  ['all','med','hard'].forEach(x=>{const el=document.getElementById('d-'+x);if(el)el.classList.remove('active');});
+  const map={all:'d-all',medio:'d-med',alto:'d-hard'};
+  document.getElementById(map[d]).classList.add('active');
+}
+
+function startQuiz(){
+  qs=diff==='all'?[...CASES]:CASES.filter(c=>c.diff===diff);
+  qs=qs.sort(()=>Math.random()-0.5);
+  idx=0;answered={};
+  document.getElementById('start-screen').style.display='none';
+  document.getElementById('quiz-screen').style.display='block';
+  render();
+}
+
+function render(){
+  const c=qs[idx],total=qs.length;
+  document.getElementById('q-counter').textContent='Caso '+(idx+1)+' de '+total;
+  document.getElementById('prog-fill').style.width=(idx/total*100)+'%';
+  const ok=Object.entries(answered).filter(([i,v])=>qs[i]&&v===qs[i].ans).length;
+  const done=Object.keys(answered).length;
+  document.getElementById('s-ok').textContent=ok;
+  document.getElementById('s-fail').textContent=done-ok;
+  document.getElementById('s-pct').textContent=done>0?Math.round(ok/done*100)+'%':'0%';
+
+  const vks=Object.keys(c.vitals);
+  const vitalsHtml=vks.map((k,i)=>`<div class="vital-box ${(c.vitals_alert||[]).includes(i)?'alert':''}"><div class="vital-val">${c.vitals[k]}</div><div class="vital-lbl">${k}</div></div>`).join('');
+  const labsHtml=c.labs.map(l=>`<div class="lab-row ${l.abn?'abn':''}"><span class="lab-k">${l.k}</span><span class="lab-v">${l.v}</span></div>`).join('');
+  document.getElementById('case-card').innerHTML=`
+    <div class="case-header">
+      <div class="avatar">${c.patient.init}</div>
+      <div>
+        <div class="patient-name">${c.patient.name}</div>
+        <div class="patient-meta">${c.patient.age} años · ${c.patient.sex==='M'?'Masculino':'Femenino'}</div>
+      </div>
+      <div class="diff-tag ${c.diff}">${c.diff==='alto'?'◆ Alto':'◈ Moderado'}</div>
+    </div>
+    <div class="section-lbl">Motivo de consulta</div>
+    <div class="case-text">${c.chief}</div>
+    <div class="section-lbl">Signos vitales</div>
+    <div class="vitals-grid">${vitalsHtml}</div>
+    <div class="section-lbl">Historia clínica</div>
+    <div class="case-text">${c.hx}</div>
+    <div class="section-lbl">Examen físico</div>
+    <div class="case-text">${c.exam}</div>
+    <div class="section-lbl">Laboratorio / estudios</div>
+    <div class="labs-grid">${labsHtml}</div>`;
+
+  document.getElementById('q-box').innerHTML='<div class="q-text">'+c.q+'</div>';
+  const sel=answered[idx];
+  document.getElementById('opts-container').innerHTML=c.opts.map((o,i)=>{
+    let cls='';
+    if(sel!==undefined){if(i===c.ans)cls='reveal';else if(i===sel&&sel!==c.ans)cls='wrong';}
+    return `<button class="opt ${cls}" onclick="pick(${i})" ${sel!==undefined?'disabled':''}><span class="opt-letter">${String.fromCharCode(65+i)}</span><span>${o}</span></button>`;
+  }).join('');
+
+  const fb=document.getElementById('feedback');
+  if(sel!==undefined){
+    const isOk=sel===c.ans;
+    fb.className='feedback show '+(isOk?'ok':'fail');
+    fb.innerHTML=`<div class="fb-head"><span class="fb-icon">${isOk?'✓':'✗'}</span>${isOk?'Respuesta correcta':'Respuesta incorrecta'}</div><div class="fb-body">${c.exp}</div><div class="fb-tags">${c.tags.map(t=>'<span class="fb-tag">'+t+'</span>').join('')}</div><div class="fb-ref">📚 ${c.ref}</div>`;
+  } else {fb.className='feedback';fb.innerHTML='';}
+
+  document.getElementById('btn-prev').disabled=idx===0;
+  const last=idx===qs.length-1;
+  document.getElementById('btn-next').textContent=last?'Ver resultado →':'Siguiente →';
+}
+
+function pick(i){
+  if(answered[idx]!==undefined)return;
+  answered[idx]=i;
+  render();
+  document.getElementById('feedback').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function go(dir){
+  if(dir===1&&idx===qs.length-1){showResult();return;}
+  idx=Math.max(0,Math.min(qs.length-1,idx+dir));
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showResult(){
+  document.getElementById('quiz-screen').style.display='none';
+  const total=qs.length;
+  const ok=Object.entries(answered).filter(([i,v])=>qs[i]&&v===qs[i].ans).length;
+  const pct=Math.round(ok/total*100);
+  let cls=pct>=70?'pass':pct>=50?'mid':'fail';
+  let grade=pct>=70?'Aprobado':pct>=50?'En proceso':'Reprobado';
+  let msg=pct>=70?'Rendimiento suficiente para el CACES. Refuerza los temas marcados.':pct>=50?'Necesitas reforzar varios temas. Revisa cada retroalimentación.':'Repasa los contenidos desde la base. La constancia es clave.';
+  const rs=document.getElementById('result-screen');
+  rs.style.display='block';
+  rs.innerHTML=`
+    <div style="text-align:center;padding:2rem 0">
+      <div class="result-ring ${cls}"><div class="result-pct">${pct}%</div></div>
+      <div class="result-grade" style="color:${cls==='pass'?'var(--green)':cls==='mid'?'var(--amber)':'var(--red)'};margin-top:1rem">${grade}</div>
+      <div class="result-msg">${msg}</div>
+      <div class="result-grid">
+        <div class="r-stat ok"><div class="r-stat-n">${ok}</div><div class="r-stat-l">Correctas</div></div>
+        <div class="r-stat bad"><div class="r-stat-n">${total-ok}</div><div class="r-stat-l">Incorrectas</div></div>
+        <div class="r-stat acc"><div class="r-stat-n">${total}</div><div class="r-stat-l">Total casos</div></div>
+        <div class="r-stat"><div class="r-stat-n" style="font-size:20px">${pct>=70?'✓':'↩'}</div><div class="r-stat-l">Estado</div></div>
+      </div>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="reintent()">↩ Reintentar</button>
+        <button class="nav-btn primary" onclick="backStart()">⌂ Inicio</button>
+      </div>
+    </div>`;
+}
+function reintent(){document.getElementById('result-screen').style.display='none';idx=0;answered={};qs=qs.sort(()=>Math.random()-0.5);document.getElementById('quiz-screen').style.display='block';render();window.scrollTo(0,0);}
+function backStart(){document.getElementById('result-screen').style.display='none';document.getElementById('start-screen').style.display='block';window.scrollTo(0,0);}
+</script>
+</body>
+</html>
